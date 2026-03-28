@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=380">
+    <title>TimePulse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/popup.css">
+</head>
+<body>
+    <!-- ═══ Header ═══ -->
+    <header class="header">
+        <div class="header-brand">
+            <span class="brand-icon">🌱</span>
+            <span class="brand-name">TimePulse</span>
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" id="btn-stats" title="統計">
+                <i class="mdi mdi-chart-bar"></i>
+            </button>
+            <button class="icon-btn" id="btn-settings" title="設定">
+                <i class="mdi mdi-cog"></i>
+            </button>
+            <button class="icon-btn active" id="btn-home" title="首頁">
+                <i class="mdi mdi-clock-outline"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══ 視圖容器 ═══ -->
+    <main class="main">
+
+        <!-- ── 視圖 A: 總覽 ── -->
+        <section id="view-home" class="view active">
+
+            <!-- 主計時器 -->
+            <div class="timer-card" id="timer-card">
+                <div class="timer-status-bar" id="timer-status-bar"></div>
+                <div class="timer-content">
+                    <div class="timer-label">
+                        <i class="mdi mdi-earth" id="timer-domain-icon"></i>
+                        <span id="timer-domain">—</span>
+                    </div>
+                    <div class="timer-display" id="timer-display">
+                        <span class="timer-time">00:00:00</span>
+                    </div>
+                    <div class="timer-state" id="timer-state">
+                        <span class="state-dot" id="state-dot"></span>
+                        <span id="state-text">等待開始</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 限時進度 -->
+            <div class="section">
+                <div class="section-header">
+                    <span><i class="mdi mdi-speedometer"></i> 今日限時</span>
+                    <span class="section-meta" id="limit-display">0% / 4h</span>
+                </div>
+                <div class="progress-track" id="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- 分類概覽 -->
+            <div class="section">
+                <div class="section-header">
+                    <span><i class="mdi mdi-folder-outline"></i> 網站分類</span>
+                    <button class="mini-btn" id="btn-expand-categories">
+                        <i class="mdi mdi-chevron-down" id="cat-arrow"></i>
+                    </button>
+                </div>
+                <div class="category-bars" id="category-bars">
+                    <!-- 動態生成 -->
+                </div>
+                <div class="category-list" id="category-list" style="display:none;">
+                    <!-- 展開後顯示詳細 -->
+                </div>
+            </div>
+
+            <!-- TOP 網站 -->
+            <div class="section">
+                <div class="section-header">
+                    <span><i class="mdi mdi-trophy-outline"></i> 今日 TOP 網站</span>
+                </div>
+                <div class="site-list" id="top-sites">
+                    <div class="empty-state">
+                        <i class="mdi mdi-clock-outline"></i>
+                        <span>尚無瀏覽記錄</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快捷操作 -->
+            <div class="quick-actions">
+                <button class="action-btn break-btn" id="btn-break">
+                    <i class="mdi mdi-coffee"></i>
+                    <span>開始休息</span>
+                </button>
+                <button class="action-btn export-btn" id="btn-export">
+                    <i class="mdi mdi-export"></i>
+                    <span>匯出數據</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ── 視圖 B: 統計 ── -->
+        <section id="view-stats" class="view">
+            <div class="stats-tabs">
+                <button class="stats-tab active" data-range="week">本週</button>
+                <button class="stats-tab" data-range="month">本月</button>
+            </div>
+
+            <!-- 摘要卡片 -->
+            <div class="stats-summary" id="stats-summary">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-total-time">0h</div>
+                    <div class="stat-label">總時長</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-daily-avg">0h</div>
+                    <div class="stat-label">日均</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-peak-day">—</div>
+                    <div class="stat-label">Peak 日</div>
+                </div>
+            </div>
+
+            <!-- 柱狀圖 -->
+            <div class="chart-section">
+                <div class="chart-title">每日線上時長</div>
+                <div class="bar-chart" id="bar-chart">
+                    <!-- 動態生成 -->
+                </div>
+                <div class="chart-labels" id="chart-labels">
+                    <!-- 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 分類餅圖 -->
+            <div class="chart-section">
+                <div class="chart-title">分類佔比</div>
+                <div class="donut-container" id="donut-container">
+                    <canvas id="donut-canvas" width="160" height="160"></canvas>
+                    <div class="donut-center" id="donut-center">
+                        <div class="donut-total" id="donut-total">0h</div>
+                        <div class="donut-label">今日</div>
+                    </div>
+                </div>
+                <div class="donut-legend" id="donut-legend"></div>
+            </div>
+
+            <!-- TOP 網站榜 -->
+            <div class="section">
+                <div class="section-header">
+                    <span><i class="mdi mdi-podium"></i> TOP 網站</span>
+                </div>
+                <div class="site-list" id="stats-top-sites"></div>
+            </div>
+        </section>
+
+        <!-- ── 視圖 C: 設定 ── -->
+        <section id="view-settings" class="view">
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="mdi mdi-timer-outline"></i> 時間限制
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">每日時限</div>
+                        <div class="setting-desc">超過此時間將提醒</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="time-input-group">
+                            <input type="number" id="setting-dailyLimit" class="time-input" min="1" max="12" value="4" step="0.5">
+                            <span class="time-unit">小時</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="mdi mdi-coffee-outline"></i> 休息提醒
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">啟用休息提醒</div>
+                        <div class="setting-desc">定時提醒你站起來休息</div>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle">
+                            <input type="checkbox" id="setting-breakReminders" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">工作時段</div>
+                        <div class="setting-desc">提醒頻率</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="time-input-group">
+                            <input type="number" id="setting-breakInterval" class="time-input" min="5" max="60" value="25">
+                            <span class="time-unit">分鐘</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="mdi mdi-bell-outline"></i> 通知
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">Chrome 通知</div>
+                        <div class="setting-desc">限時進度提醒</div>
+                    </div>
+                    <div class="setting-control">
+                        <label class="toggle">
+                            <input type="checkbox" id="setting-notifications" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="mdi mdi-folder-cog-outline"></i> 網站分類
+                </div>
+                <div class="setting-row" id="category-manager">
+                    <div class="category-tabs" id="category-tabs">
+                        <!-- 動態生成 -->
+                    </div>
+                    <div class="domain-list" id="domain-list">
+                        <!-- 動態生成 -->
+                    </div>
+                    <div class="add-domain-row">
+                        <input type="text" id="new-domain-input" class="domain-input" placeholder="新增網站 domain，如 github.com">
+                        <button class="add-domain-btn" id="btn-add-domain">
+                            <i class="mdi mdi-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <div class="settings-group-title">
+                    <i class="mdi mdi-database-outline"></i> 數據管理
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <div class="setting-name">保留天數</div>
+                        <div class="setting-desc">自動刪除舊數據</div>
+                    </div>
+                    <div class="setting-control">
+                        <div class="time-input-group">
+                            <input type="number" id="setting-retentionDays" class="time-input" min="1" max="365" value="90">
+                            <span class="time-unit">天</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-row data-actions">
+                    <button class="data-btn" id="btn-export-data">
+                        <i class="mdi mdi-download"></i> 匯出 JSON
+                    </button>
+                    <button class="data-btn danger" id="btn-clear-data">
+                        <i class="mdi mdi-delete-outline"></i> 清除全部
+                    </button>
+                </div>
+                <div class="setting-row">
+                    <button class="data-btn reset" id="btn-reset-settings">
+                        <i class="mdi mdi-restore"></i> 重置設定
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../popup.js"></script>
+</body>
+</html>
