@@ -71,12 +71,8 @@
                         <i class="mdi mdi-chevron-down" id="cat-arrow"></i>
                     </button>
                 </div>
-                <div class="category-bars" id="category-bars">
-                    <!-- 動態生成 -->
-                </div>
-                <div class="category-list" id="category-list" style="display:none;">
-                    <!-- 展開後顯示詳細 -->
-                </div>
+                <div class="category-bars" id="category-bars"></div>
+                <div class="category-list" id="category-list" style="display:none;"></div>
             </div>
 
             <!-- TOP 網站 -->
@@ -112,7 +108,6 @@
                 <button class="stats-tab" data-range="month">本月</button>
             </div>
 
-            <!-- 摘要卡片 -->
             <div class="stats-summary" id="stats-summary">
                 <div class="stat-card">
                     <div class="stat-value" id="stat-total-time">0h</div>
@@ -128,18 +123,12 @@
                 </div>
             </div>
 
-            <!-- 柱狀圖 -->
             <div class="chart-section">
                 <div class="chart-title">每日線上時長</div>
-                <div class="bar-chart" id="bar-chart">
-                    <!-- 動態生成 -->
-                </div>
-                <div class="chart-labels" id="chart-labels">
-                    <!-- 動態生成 -->
-                </div>
+                <div class="bar-chart" id="bar-chart"></div>
+                <div class="chart-labels" id="chart-labels"></div>
             </div>
 
-            <!-- 分類餅圖 -->
             <div class="chart-section">
                 <div class="chart-title">分類佔比</div>
                 <div class="donut-container" id="donut-container">
@@ -152,7 +141,6 @@
                 <div class="donut-legend" id="donut-legend"></div>
             </div>
 
-            <!-- TOP 網站榜 -->
             <div class="section">
                 <div class="section-header">
                     <span><i class="mdi mdi-podium"></i> TOP 網站</span>
@@ -233,30 +221,24 @@
                 <div class="settings-group-title">
                     <i class="mdi mdi-folder-cog-outline"></i> 網站分類
                 </div>
-                <div class="setting-row" id="category-manager">
-                    <div class="category-tabs" id="category-tabs">
-                        <!-- 動態生成 -->
-                    </div>
-                    <div class="domain-list" id="domain-list">
-                        <!-- 動態生成 -->
-                    </div>
-                    <div class="add-domain-row">
-                        <input type="text" id="new-domain-input" class="domain-input" placeholder="新增網站 domain，如 github.com">
-                        <button class="add-domain-btn" id="btn-add-domain">
-                            <i class="mdi mdi-plus"></i>
-                        </button>
-                    </div>
+                <div class="category-tabs" id="category-tabs"></div>
+                <div class="domain-list" id="domain-list"></div>
+                <div class="add-domain-row">
+                    <input type="text" id="new-domain-input" class="domain-input" placeholder="新增網站 domain，如 github.com">
+                    <button class="add-domain-btn" id="btn-add-domain">
+                        <i class="mdi mdi-plus"></i>
+                    </button>
                 </div>
             </div>
 
             <div class="settings-group">
                 <div class="settings-group-title">
-                    <i class="mdi mdi-database-outline"></i> 數據管理
+                    <i class="mdi mdi-database-outline"></i> 資料管理
                 </div>
                 <div class="setting-row">
                     <div class="setting-info">
                         <div class="setting-name">保留天數</div>
-                        <div class="setting-desc">自動刪除舊數據</div>
+                        <div class="setting-desc">自動刪除舊資料</div>
                     </div>
                     <div class="setting-control">
                         <div class="time-input-group">
@@ -282,6 +264,6 @@
         </section>
     </main>
 
-    <script src="../popup.js"></script>
+    <script src="popup.js"></script>
 </body>
 </html>
